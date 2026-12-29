@@ -914,3 +914,448 @@ dl {
     display: none;
   }
 }
+
+
+/* ========================================
+   PIPELINE PULSE — THEME SYSTEM
+======================================== */
+
+/* DARK MODE COLOURS */
+
+:root[data-theme="dark"] {
+  --paper: #0b2123;
+  --ink: #e1f3e9;
+  --signal: #ff8855;
+  --rule: #365552;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+/* ========================================
+   HEADER BUTTON POSITION
+======================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.header-actions .resume {
+  margin: 0;
+}
+
+/* ========================================
+   PIPELINE PULSE BUTTON
+======================================== */
+
+.pulse-toggle {
+  width: 84px;
+  height: 44px;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  color: var(--ink);
+
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pulse-toggle svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  transition: transform 0.3s ease;
+}
+
+.pulse-toggle:hover {
+  color: var(--ink);
+}
+
+.pulse-toggle:hover svg {
+  transform: translateY(-2px);
+}
+
+.pulse-toggle:active svg {
+  transform: scale(0.94);
+}
+
+/* ========================================
+   PIPELINE PATHS
+======================================== */
+
+.pulse-paths {
+  stroke: #28746d;
+  fill: none;
+}
+
+.pulse-paths circle {
+  fill: var(--paper);
+}
+
+:root[data-theme="dark"] .pulse-paths {
+  stroke: #79d9c7;
+}
+
+/* ========================================
+   SUN AND MOON
+======================================== */
+
+.pulse-sun {
+  fill: #e65a29;
+  opacity: 1;
+
+  transform-box: fill-box;
+  transform-origin: center;
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s ease;
+}
+
+.pulse-moon {
+  fill: #b6f7e8;
+  opacity: 0;
+
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.3) rotate(-60deg);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s ease;
+}
+
+:root[data-theme="dark"] .pulse-sun {
+  opacity: 0;
+  transform: scale(0.3) rotate(90deg);
+}
+
+:root[data-theme="dark"] .pulse-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+
+  filter: drop-shadow(
+    0 0 4px rgba(121, 217, 199, 0.65)
+  );
+}
+
+/* ========================================
+   DATA PARTICLE
+======================================== */
+
+.pulse-particle {
+  fill: #ff742e;
+  opacity: 0;
+
+  filter: drop-shadow(
+    0 0 4px rgba(255, 116, 46, 0.9)
+  );
+}
+
+.pulse-glow {
+  fill: #ff742e;
+  opacity: 0;
+}
+
+/* Hover animation */
+
+@media (hover: hover) {
+  .pulse-toggle:hover:not(.is-pulsing)
+  .pulse-particle {
+    animation: pulseTravel 1.2s ease-in-out infinite;
+  }
+
+  :root[data-theme="dark"]
+  .pulse-toggle:hover:not(.is-pulsing)
+  .pulse-particle {
+    animation-direction: reverse;
+  }
+}
+
+/* Click animation */
+
+.pulse-toggle.is-pulsing .pulse-particle {
+  animation: pulseTravel 0.7s ease-in-out;
+}
+
+.pulse-toggle.is-pulsing .pulse-glow {
+  animation: pulseGlow 0.7s ease-in-out;
+}
+
+/* Return from dark to light */
+
+:root[data-theme="light"]
+.pulse-toggle.is-pulsing
+.pulse-particle,
+
+:root[data-theme="light"]
+.pulse-toggle.is-pulsing
+.pulse-glow {
+  animation-direction: reverse;
+}
+
+@keyframes pulseTravel {
+  0% {
+    transform: translateX(-27px);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(27px);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    transform: translateX(-27px);
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 0.28;
+  }
+
+  65% {
+    opacity: 0.28;
+  }
+
+  100% {
+    transform: translateX(27px);
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   CIRCULAR PAGE TRANSITION
+======================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+
+  animation: themeReveal 0.7s
+    cubic-bezier(0.65, 0, 0.25, 1)
+    both;
+}
+
+@keyframes themeReveal {
+  from {
+    clip-path: circle(
+      0px at var(--pulse-x) var(--pulse-y)
+    );
+  }
+
+  to {
+    clip-path: circle(
+      var(--pulse-radius)
+      at var(--pulse-x) var(--pulse-y)
+    );
+  }
+}
+
+/* ========================================
+   EXISTING WEBSITE DARK MODE
+======================================== */
+
+/* Logo */
+
+:root[data-theme="dark"] .brand img {
+  filter: brightness(0) invert(1);
+}
+
+/* Navigation */
+
+:root[data-theme="dark"] header {
+  background: var(--paper);
+  border-color: var(--rule);
+}
+
+:root[data-theme="dark"] nav a:hover {
+  color: var(--signal);
+}
+
+/* Resume */
+
+:root[data-theme="dark"] .resume {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+:root[data-theme="dark"] .resume:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Explore Projects button */
+
+:root[data-theme="dark"] .cta {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #102725;
+}
+
+:root[data-theme="dark"] .cta:hover {
+  background: #ffab83;
+  border-color: #ffab83;
+  color: #102725;
+}
+
+/* Hero data flow */
+
+:root[data-theme="dark"] .flow g[stroke="#28746d"] {
+  stroke: #61cbb8;
+}
+
+/* Lakehouse visual */
+
+:root[data-theme="dark"] .lake svg {
+  filter: drop-shadow(
+    0 0 18px rgba(78, 202, 181, 0.14)
+  );
+}
+
+/* Projects and Contact sections */
+
+:root[data-theme="dark"] .dark {
+  background: #061719;
+  color: #e1f3e9;
+  --rule: #345653;
+}
+
+/* Expertise section */
+
+:root[data-theme="dark"] #Expertise {
+  background: #102e30;
+}
+
+/* Links */
+
+:root[data-theme="dark"] a:hover,
+:root[data-theme="dark"] button:hover {
+  color: var(--signal);
+}
+
+:root[data-theme="dark"] .pulse-toggle:hover {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .resume:hover {
+  color: var(--paper);
+}
+
+:root[data-theme="dark"] .cta:hover {
+  color: #102725;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (min-width: 951px) and (max-width: 1150px) {
+  .header-actions {
+    gap: 10px;
+  }
+
+  .pulse-toggle {
+    width: 70px;
+  }
+
+  header nav {
+    gap: 1.3vw;
+  }
+}
+
+@media (max-width: 950px) {
+  .header-actions {
+    margin-left: auto;
+    margin-right: 16px;
+    gap: 12px;
+  }
+
+  .pulse-toggle {
+    width: 76px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header-actions {
+    gap: 10px;
+    margin-right: 6px;
+  }
+
+  .pulse-toggle {
+    width: 68px;
+  }
+}
+
+@media (max-width: 380px) {
+  .header-actions {
+    gap: 6px;
+  }
+
+  .pulse-toggle {
+    width: 56px;
+  }
+
+  .header-actions .resume {
+    padding: 0 6px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-toggle *,
+  .pulse-toggle svg {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
