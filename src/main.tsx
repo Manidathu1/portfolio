@@ -249,6 +249,7 @@ function App() {
                   <h4>{c.name}</h4>
                 </div>
               ))}
+            </div>
             <div>
               <small>Education / {p.years}</small>
               <h4>{p.degree}</h4>
