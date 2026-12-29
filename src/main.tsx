@@ -246,6 +246,7 @@ function App() {
               {p.certifications.map((c) => (
                 <div key={c.name}>
                   <small>Certification / {c.issued}</small>
+                  <h4>{c.name}</h4>
                 </div>
               ))}
             <div>
