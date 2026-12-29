@@ -21,7 +21,7 @@ export const profile = {
     "I have a habit of turning five-minute questions into hours of exploration. Lately, I’ve been digging into cloud infrastructure, distributed systems and how AI can help with data engineering. Sometimes I build something just to see how it works.",
   ],
   certifications: [{ name: "Microsoft Certified: Fabric Data Engineer Associate",
-  issued: "October 2026"},{ name: "Microsoft Certified: Power BI Data Analyst Associate", issued: "December 2024"},
+  issued: "October 2026"},{ name: "Microsoft Certified: Power BI Data Analyst Associate", issued: "December 2024"}],
   degree: "B.Tech in Computer Science",
   school: "Lovely Professional University, Jalandhar",
   years: "2020 – 2024",
