@@ -1,4 +1,5 @@
 import { LocalTime } from "./LocalTime";
+import { PipelinePulse } from "./PipelinePulse";
 import { useBrush } from "./useBrush";
 import { Highlights } from "./Highlights";
 import { usePipeline } from "./usePipeline";
@@ -66,9 +67,18 @@ function Header() {
           <span key={n} className={i <= nav.indexOf(current) ? "passed" : ""} />
         ))}
       </div>
-      <a className="resume" href={p.resume} target="_blank" rel="noopener">
-        Résumé <span>↗</span>
-      </a>
+      <div className="header-actions">
+        <PipelinePulse />
+
+        <a
+          className="resume"
+          href={p.resume}
+          target="_blank"
+          rel="noopener"
+        >
+          Résumé <span>↗</span>
+        </a>
+      </div>
     </header>
   );
 }
