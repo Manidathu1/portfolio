@@ -2,6 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    
+    <script>
+      (function () {
+        let theme = "light";
+        
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          
+          if (
+            savedTheme === "dark" ||
+            savedTheme === "light"
+          ) {
+            theme = savedTheme;
+          } else if (
+            window.matchMedia(
+              "(prefers-color-scheme: dark)"
+            ).matches
+          ) {
+            theme = "dark";
+          }
+        } catch {
+          theme = "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
+    
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Manidathu Andriyala — Data Engineer</title>
     <meta
