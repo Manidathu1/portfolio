@@ -243,9 +243,12 @@ function App() {
           </dl>
           <article>
             <div>
-              <small>Certification / {p.issued}</small>
-              <h4>{p.certification}</h4>
-            </div>
+              {p.certifications.map((c) => (
+                <div key={c.name}>
+                  <small>Certification / {p.issued}</small>
+                  <h4>{p.certification}</h4>
+                </div>
+              ))}
             <div>
               <small>Education / {p.years}</small>
               <h4>{p.degree}</h4>
