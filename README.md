@@ -1,58 +1,236 @@
-# Manidathu Andriyala · Lineage
+<div align="center">
 
-A React, TypeScript and Vite portfolio. The line drawing runs from tangled inputs through a pointer-responsive lakehouse stack to ordered outputs. Click, tap or press Enter on the stack to cycle through Bronze, Silver and Gold. The About portrait starts in grayscale and follows the pointer in colour. Tap or press Enter to toggle colour. Reduced motion disables tilt. The About section houses the portrait, professional summary and contact links. Each project uses a three-stage diagram that readers can explore by mouse, touch or keyboard. CSS handles the entrance motion and honours reduced motion.
+# Manidathu Andriyala — Data Engineer ⚡
 
-## Publish on GitHub Pages
+### Building pipelines by profession. Vibe coding by curiosity.
 
-1. Review the public contact information in the page and PDF before uploading.
-2. Create a public repository named portfolio under Manidathu1. Upload the extracted contents to the main branch. Keep docs, src, public and package.json at the repository root.
-3. Under Settings → Pages select Deploy from a branch, choose main and /docs and save.
-4. Once deployed, visit https://manidathu1.github.io/portfolio/ and check the résumé link.
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-103F3B?style=for-the-badge&logo=cloudflare&logoColor=white)](https://manidathu.pages.dev/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-181717?style=for-the-badge&logo=github&logoColor=white)](https://manidathu1.github.io/portfolio/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/manidathu/)
 
-The docs folder is already built for the first upload. After future changes run npm run build and commit both your source changes and the regenerated docs folder. Replace old build files when syncing. Edit the source files instead of the compiled JavaScript.
+</div>
 
-## Run in VS Code
+---
 
-Open the extracted folder containing package.json. Use Node.js 22.12+ or 24 LTS and npm. In the integrated terminal run
+## Hey, I'm Manidathu 👋
 
-```sh
+I build data pipelines for a living. This time, I built one for myself.
+
+A personal portfolio inspired by the way data flows through modern data platforms. Built with React, TypeScript, Vite, a little AI assistance, and plenty of late-night iterations.
+
+Because even a portfolio deserves a good architecture.
+
+## ✨ What's inside
+
+- 🥉 Interactive Bronze → Silver → Gold lakehouse architecture
+- 🖱️ Pointer-responsive portrait
+- ⚡ Animated SVG data pipelines
+- 🌓 Dark & light mode with Pipeline Pulse
+- 🏗️ Interactive project architecture diagrams
+- 🎨 Minimal design with subtle motion
+- ♿ Reduced-motion support
+
+## 🛠️ The Tech Stack
+
+<div align="center">
+
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+</div>
+
+| Layer | Technology |
+|---|---|
+| Frontend | React + TypeScript |
+| Build Tool | Vite |
+| Styling | Custom CSS |
+| Animations | SVG + CSS |
+| Hosting | Cloudflare Pages |
+| Mirror Hosting | GitHub Pages |
+| Version Control | GitHub |
+
+## 🚀 Run It Locally
+
+Grab Node.js 22.12+ or 24 LTS, open your terminal, and let's go.
+
+### 01. Clone the repository
+
+```bash
+git clone https://github.com/Manidathu1/portfolio.git
+cd portfolio
+```
+
+### 02. Install dependencies
+
+```bash
 npm ci
+```
+
+### 03. Start the development server
+
+```bash
 npm run dev
 ```
 
-Open the address Vite prints. In Windows PowerShell use npm.cmd if script execution is restricted. For a type check and production test run
+### 04. Build and preview
 
-```sh
+```bash
 npm run build
 npm run preview
 ```
 
-The included docs folder is a ready-to-serve snapshot. Serve over HTTP at the site root. Rebuild after source edits. npm ci restores the locked dependencies. Fonts and all runtime assets are served locally.
+That's it. You're in. 🎉
 
-## Edit
+## 🧩 Where the Magic Happens
 
-- src/data.ts contains the profile, links, jobs, projects, education, credentials and skill groups. Each project has three ordered steps and an optional repository URL. Use a verified URL or omit it.
-- src/main.tsx contains navigation, section layout, project controls and markup. Keep the navigation names and section IDs aligned. Update the compact location in src/style.css and certification summary in the status strip when those change.
-- src/Flow.tsx draws the SVG. src/style.css holds responsive rules and design tokens. Warm ivory #F6F5ED, petrol #103F3B, vermilion #E65A29, sage #E5EBE2. Space Grotesk variable for display and prose, IBM Plex Mono 400 for labels and dates. Font licenses are in licenses/.
-- public/portrait.webp is the optimised 4:5 headshot. public/portrait.jpg is the social image. Replace both together. public/AM-Monogram.svg is the navigation logo. public/AM-Favicon.svg is the browser tab icon. Replace public/Manidathu-Andriyala.pdf with an updated résumé using the same name.
-- index.html holds search and Open Graph metadata. The social image assumes https://manidathu1.github.io/portfolio/ as your site address. Update og:image if using another URL. Check that you want all details in the downloadable PDF, including the phone number also shown in About, publicly visible.
+| File | What it does |
+|---|---|
+| `src/data.ts` | Everything about me |
+| `src/main.tsx` | Layout and page sections |
+| `src/Flow.tsx` | Animated data pipeline |
+| `src/style.css` | Colours, typography and visual styling |
+| `public/portrait.webp` | Optimised portrait |
+| `public/portrait.jpg` | Fallback portrait |
+| `public/Manidathu-Andriyala.pdf` | My resume |
+| `index.html` | SEO and social previews |
+| `docs/` | Production build output |
 
-## Deploy
+## 📝 Updating Content
 
-Push the extracted project to a repository you control. Import the repository into Vercel using the Vite preset or Netlify using the existing project option. Choose the package.json directory as root, npm run build as build command and docs as output. No environment variables, API keys or server are needed. Alternatively drag the built docs directory into Netlify's manual deploy screen.
+Most of the content lives inside `src/data.ts`.
 
-## Content checks
+- Profile
+- Social links
+- Career highlights
+- Work experience
+- Projects
+- Technical skills
+- Education
+- Certifications
 
-The résumé supplies employment, metrics, the consumer goods project, degree and certification. The GitHub profile and supplied project README describe the banking lakehouse. The 2,025 test transactions are separate from daily production throughput. Roadmap work is excluded. LinkedIn is a direct link. No personal credential verification URL was supplied.
+Got a new certification? Just drop it in.
 
-Test navigation, the PDF, external destinations and both sets of stage buttons after edits. Check widths 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 px. Check Tab, Enter, Escape in the mobile menu, and reduced motion.
+```typescript
+certifications: [
+  {
+    name: "Microsoft Certified: Fabric Data Engineer Associate",
+    issued: "October 2026"
+  },
+  {
+    name: "Microsoft Certified: Power BI Data Analyst Associate",
+    issued: "December 2024"
+  },
+],
+```
 
-## Highlights and navigation
+### Updating the portrait
 
-Edit highlights in src/data.ts. The Overview cycles every 3.5 seconds without controls. Reduced motion disables the fades and travelling strokes. The navigation pipeline measures section positions and tab centres in src/usePipeline.ts. Keep the navigation labels and IDs in sync.
+Replace both files together.
 
-## Personalisation
+- `public/portrait.webp`
+- `public/portrait.jpg`
 
-LocalTime.tsx formats the visitor’s device clock. Open Your time to see the time zone. Show my coordinates requests one browser location fix over HTTPS. Coordinates stay in component memory until closed or cleared. No analytics, IP lookup, storage or external map API is used. If location is unavailable or declined the clock keeps running. The clock takes the place of the certification label in the overview. The full credential remains in Expertise.
+### Updating the resume
 
-Flow.tsx contains the two animated SVG paths. useBrush.ts updates CSS coordinates for a colour-only hover effect.
+Replace the existing PDF while keeping the same filename.
+
+```text
+public/Manidathu-Andriyala.pdf
+```
+
+## 🎨 The Colour Palette
+
+A little warmth, a little contrast, and a lot of whitespace.
+
+| Colour | Hex | Preview |
+|---|---|---|
+| Ivory | `#F6F5ED` | ![Ivory](https://img.shields.io/badge/-%20%20%20%20%20-F6F5ED?style=flat-square) |
+| Petrol | `#103F3B` | ![Petrol](https://img.shields.io/badge/-%20%20%20%20%20-103F3B?style=flat-square) |
+| Vermilion | `#E65A29` | ![Vermilion](https://img.shields.io/badge/-%20%20%20%20%20-E65A29?style=flat-square) |
+| Sage | `#E5EBE2` | ![Sage](https://img.shields.io/badge/-%20%20%20%20%20-E5EBE2?style=flat-square) |
+
+## ☁️ Push It. Ship It.
+
+Deployment is automated through Cloudflare Pages.
+
+```mermaid
+flowchart LR
+    A[Local Development] --> B[GitHub]
+    B --> C[Main Branch]
+    C --> D[Cloudflare Build]
+    D --> E[Live Portfolio]
+    C --> F[GitHub Pages Mirror]
+```
+
+### Cloudflare Pages Configuration
+
+| Configuration | Value |
+|---|---|
+| Repository | `Manidathu1/portfolio` |
+| Production Branch | `main` |
+| Build Command | `npm run build` |
+| Output Directory | `docs` |
+| Deployment | Automatic |
+
+### Ship the changes
+
+```bash
+npm run build
+git add .
+git commit -m "made it a little cooler"
+git push origin main
+```
+
+Cloudflare takes care of the rest. ☕
+
+### GitHub Pages Mirror
+
+```text
+Settings → Pages → Deploy from branch → main → /docs
+```
+
+Rebuild and commit the updated `docs` directory to keep the mirror in sync.
+
+> [!IMPORTANT]
+> Always edit the source files. Leave the compiled JavaScript inside
+> `docs/` alone. Future you will appreciate it.
+
+## 🧠 The Philosophy
+
+- Keep it simple.
+- Make every interaction intentional.
+- Let the projects speak.
+- Add motion where it makes sense.
+- Automate repetitive work.
+- Ship, learn, improve, repeat.
+
+## 🔗 Find Me on the Internet
+
+- 🌐 [Portfolio](https://manidathu.pages.dev/)
+- 💼 [LinkedIn](https://www.linkedin.com/in/manidathu/)
+- 💻 [GitHub](https://github.com/Manidathu1)
+- 🏦 [Banking Transactions Lakehouse](https://github.com/Manidathu1/banking-transactions-lakehouse)
+
+---
+
+<div align="center">
+
+### Data Engineer by profession. Vibe coder by curiosity.
+
+Built with code, coffee, AI and countless tiny adjustments.
+
+**Always learning. Always building. Always shipping.**
+
+<br>
+
+⭐ If you like what you see, feel free to star the repository.
+
+<br>
+
+<sub>Designed & developed by Manidathu Andriyala</sub>
+
+</div>
