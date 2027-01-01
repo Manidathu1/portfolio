@@ -48,14 +48,13 @@ button:hover{border-color:#ff935d}
 #pass:after{content:"";position:absolute;top:5%;width:100%;height:2px;background:#fe4c11;box-shadow:0 0 8px #ff4015;opacity:0}
 .busy #pass:after{opacity:1;animation:read .73s ease-in-out infinite alternate}
 .busy #pass{transform:translateY(-6px)}
-#reader,#replay{width:100%;min-height:45px;background:#ff8749;color:#1a130e;border:0;font:bold 13px monospace;box-shadow:0 3px #984723,inset 0 1px #ffcca8}
+#reader{width:100%;min-height:45px;background:#ff8749;color:#1a130e;border:0;font:bold 13px monospace;box-shadow:0 3px #984723,inset 0 1px #ffcca8}
 #reader{display:flex;justify-content:space-between;align-items:center}
-#reader:hover,#replay:hover{background:#ffa46d}
+#reader:hover{background:#ffa46d}
 #reader:active{transform:translateY(2px);box-shadow:0 1px #984723}
 #reader:disabled{cursor:progress}
 #values div{display:flex;gap:10px;justify-content:space-between;font:13px monospace;color:#bcbcbc;border-top:1px solid #ffffff21;padding:6px 0}
 #values b{font-weight:400;color:#fff2dd;text-align:right;overflow-wrap:anywhere}
-#replay{margin-top:12px}
 #unit:has(#challenge[hidden]) #bars,#unit:has(#challenge[hidden]) #pass small,#unit:has(#challenge[hidden]) #stub{display:none}
 #unit:has(#challenge[hidden]) #heading{font:bold 19px monospace;letter-spacing:.08em;margin:0}
 #unit:has(#challenge[hidden]) #pass main{padding:15px 12px 9px}
@@ -120,10 +119,10 @@ button:hover{border-color:#ff935d}
 #dc.light .identity svg,#dc.light .label,#dc.light #session time,#dc.light #state{color:#a33e16}
 #dc.light #unit{background:linear-gradient(120deg,#fafbfa,#dce2e4);border-color:#85949b;box-shadow:inset 0 1px white,inset 0 -4px #a7b2b7,0 8px 24px #1b33433d}
 #dc.light #pass{background:#fffefa}
-#dc.light #reader,#dc.light #replay,#dc.light #stub,#dc.light #grant span{background:#b44416;color:#fff}
+#dc.light #reader,#dc.light #stub,#dc.light #grant span{background:#b44416;color:#fff}
 #dc.light #stub svg{color:white}
-#dc.light #reader,#dc.light #replay{box-shadow:0 3px #742e11,inset 0 1px #dd764d}
-#dc.light #reader:hover,#dc.light #replay:hover{background:#96330e}
+#dc.light #reader{box-shadow:0 3px #742e11,inset 0 1px #dd764d}
+#dc.light #reader:hover{background:#96330e}
 #dc.light #session{border-color:#b44416}
 #dc.light #values div{color:#35444c}
 #dc.light #state:before{box-shadow:none}
@@ -135,7 +134,6 @@ button:hover{border-color:#ff935d}
 #landing h1 span{color:var(--ink)}
 #dc #traces{position:absolute;width:100%;height:34%;top:52%;color:var(--ink);overflow:visible;pointer-events:none}
 #traces .pulse{stroke-dasharray:8 292;animation:travel 5s linear infinite}
-#again{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));right:4.4%;background:transparent;color:inherit;border:1px solid currentColor;border-radius:22px;font:12px monospace}
 #again:hover{color:var(--ink)}
 #session{z-index:2}
 @keyframes travel{to{stroke-dashoffset:-300}}
@@ -147,7 +145,6 @@ button:hover{border-color:#ff935d}
 <section id="landing" hidden aria-label="Welcome">
 <svg id="traces" viewBox="0 0 1400 300" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor"></svg>
 <h1 tabindex="-1" id="hello">Welcome<span>.</span></h1>
-<button id="again">↻ Replay</button>
 </section>
 <div id="roomScreen"><canvas aria-hidden="true"></canvas>
 <div class="top"><div class="identity"><svg viewBox="0 0 110 60"><path id="monogram" stroke="currentColor" stroke-width="8" fill="none" d="M4 55L31 7L58 55M16 37H37M51 27V9L77 44L104 9V55"/></svg>MANIDATHU ANDRIYALA</div>
@@ -173,7 +170,6 @@ button:hover{border-color:#ff935d}
 </div>
 <div id="values" hidden></div>
 
-<button id="replay" hidden>↻ &nbsp; REPLAY SEQUENCE</button>
 </div></section>
 </div>
 </section>
@@ -185,11 +181,12 @@ const dc=$('#dc'),screen=$('#dc canvas'),ctx=screen.getContext('2d'),logo=new Pa
 const audioBtn=$('#audioBtn'),themeBtn=$('#themeBtn')
 function saved(key){try{return localStorage.getItem('dc.'+key)==='1'}catch{return false}}
 function remember(key,value){try{localStorage.setItem('dc.'+key,value?'1':'0')}catch{}}
+let blocked=false
 let light=saved('light'),muted=saved('muted')
 function updateButtons(){
  dc.classList.toggle('light',light)
- audioBtn.classList.toggle('muted',muted)
- for(const [btn,label] of [[themeBtn,light?'Switch to dark mode':'Switch to light mode'],[audioBtn,muted?'Unmute sound':'Mute sound']]){
+ audioBtn.classList.toggle('muted',muted||blocked)
+ for(const [btn,label] of [[themeBtn,light?'Switch to dark mode':'Switch to light mode'],[audioBtn,blocked?'Enable sound':muted?'Unmute sound':'Mute sound']]){
   btn.title=label;btn.setAttribute('aria-label',label)
  }
  $('meta[name="theme-color"]').setAttribute('content',light?'#e6e8e7':'#0b0b0b')
@@ -365,7 +362,7 @@ $('#dc .meter span').textContent=String(percent).padStart(3,'0')+'%'
 $('#dc .rail div').style.transform='scaleX('+percent/100+')'
 $('#dc .bottom').style.opacity=1-ease((t-6.7)/.8)
 }
-const panel=$('#panel'),reader=$('#reader'),replay=$('#replay')
+const panel=$('#panel'),reader=$('#reader')
 let ac,bus,noise,clock,elapsed=0
 function activate(){
 if(muted||!roomActive)return
@@ -531,14 +528,29 @@ cue(784,784,.48,.073);cue(1570,1570,.25,.021,.1)
 cue(1175,1175,.9,.073,0,.145);cue(2355,2355,.44,.016,-.1,.145)
 }
 const room=$('#airflow')
+let attempt=0
 function startRoom(){
- if(roomActive && !muted && !document.hidden && room.paused)room.play().catch(()=>{})
+ if(!roomActive||muted||document.hidden||!room.paused)return
+ const id=++attempt
+ room.play().then(()=>{
+  if(id!==attempt)return
+  blocked=false;updateButtons()
+ }).catch(error=>{
+  if(id!==attempt||!roomActive||muted||document.hidden||error.name==='AbortError')return
+  blocked=true;updateButtons()
+ })
 }
 room.muted=muted
+function unlock(e){
+ if(!roomActive||muted||document.hidden||audioBtn.contains(e.target)||e.key==='Escape')return
+ startRoom()
+ if(!ac||ac.state!=='running')activate()
+}
 audioBtn.onclick=()=>{
- muted=!muted;room.muted=muted;remember('muted',muted);updateButtons()
+ muted=blocked?false:!muted
+ blocked=false;room.muted=muted;remember('muted',muted);updateButtons()
  if(bus)bus.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.008)
- if(muted)room.pause()
+ if(muted){attempt++;room.pause()}
  else if(roomActive){activate();startRoom()}
 }
 themeBtn.onclick=()=>{
@@ -546,9 +558,9 @@ themeBtn.onclick=()=>{
  dark=cabinet(false);lit=cabinet(true)
  if(!running&&!roomScreen.hidden)scene(elapsed)
 }
-document.addEventListener('click',startRoom)
-document.addEventListener('keydown',startRoom)
-document.addEventListener('pointerup',e=>{if(!audioBtn.contains(e.target))startRoom()})
+for(const event of ['pointerdown','pointerup','touchend','click','keydown']){
+ document.addEventListener(event,unlock,{capture:true,passive:true})
+}
 function frame(ms){
 if(!running)return
 stamp??=ms
@@ -565,7 +577,7 @@ if(header.parentNode===landing)roomScreen.append(header,session)
 landing.hidden=true;board.hidden=true;clearTimeout(popupTimeout);$('#grant').hidden=true
 clearInterval(clock);running=true;stamp=null
 panel.hidden=true;$('.meter').hidden=false;$('.bottom').hidden=false
-$('#values').replaceChildren();$('#values').hidden=true;replay.hidden=true
+$('#values').replaceChildren();$('#values').hidden=true
 if(reduced){elapsed=travelSeconds;scene(elapsed);arrive();return}
 requestAnimationFrame(frame)
 }
@@ -606,10 +618,9 @@ scanTone(i++)
 $('#heading').textContent='Reading pass';$('#challenge').hidden=true;$('#values').hidden=false;panel.classList.remove('busy')
 row('Country (est.)',countryEstimate(zone))
 await flipPass();$('#state').textContent='COMPLETE';$('#heading').textContent='ACCESS GRANTED'
-replay.hidden=false;replay.focus({preventScroll:true})
 grant()
 }
-reader.onclick=scan;$('#again').onclick=replay.onclick=begin
+reader.onclick=scan
 addEventListener('resize',()=>{if(!running&&!roomScreen.hidden)scene(elapsed)})
 document.addEventListener('visibilitychange',()=>{
 sessionTime()
